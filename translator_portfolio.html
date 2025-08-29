@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Traducteur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            color: #667eea;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h3 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+
+        .skills-list li:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            width: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .skills-list li:hover:after {
+            width: 100%;
+        }
+
+        .education-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .education-period {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .education-title {
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .education-school {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .about-text {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .project-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .project-type {
+            background: #f0f2ff;
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .project-duration {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .contact-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .contact-item:hover {
+            color: #764ba2;
+        }
+
+        .view-sample-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .view-sample-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .close:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .translation-sample {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .source-text, .target-text {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+        }
+
+        .source-text {
+            border-left: 4px solid #dc3545;
+        }
+
+        .target-text {
+            border-left: 4px solid #28a745;
+        }
+
+        .text-label {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .source-text .text-label {
+            color: #dc3545;
+        }
+
+        .target-text .text-label {
+            color: #28a745;
+        }
+
+        .sample-text {
+            line-height: 1.7;
+            color: #333;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .translation-notes {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .translation-notes h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .translation-notes p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .translation-sample {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Portfolio</h1>
+            <p class="subtitle">Traducteur Professionnel</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="profile-section">
+                    <div class="profile-image">KF</div>
+                    <h2 class="name">Kacper Fraszek</h2>
+                    <p class="title">Traducteur anglais, espagnol, polonais > français</p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Documents Traduits</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Langues Source</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1+</span>
+                        <span class="stat-label">Années d'Expérience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Satisfaction Client</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Services</h3>
+                    <ul class="skills-list">
+                        <li>Traduction Médicale</li>
+                        <li>Traduction Pharmaceutique</li>
+                        <li>Traduction Juridique</li>
+                        <li>Révision & Correction</li>
+                        <li>Sous-titrage</li>
+                        <li>Gestion de Projet</li>
+                        <li>Terminologie Spécialisée</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>Langues</h3>
+                    <ul class="skills-list">
+                        <li>Anglais → Français</li>
+                        <li>Espagnol → Français</li>
+                        <li>Polonais → Français</li>
+                        <li>Français (Langue maternelle)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>Formation</h3>
+                    <div class="education-item">
+                        <div class="education-period">2019 - 2025</div>
+                        <div class="education-title">Master en Traduction et Communication Interculturelle</div>
+                        <div class="education-school">ISIT</div>
+                        <div style="margin-top: 8px; font-size: 0.85rem; color: #667eea;">
+                            Mémoire de recherche : Avantages et inconvénients du bilinguisme chez le traducteur
+                            <div style="margin-top: 8px; font-size: 0.85rem; color: #667eea;"></div> Mémoire de traduction : Kim PE, Singh M. Functional magnetic resonance imaging for brain mapping in neurosurgery
+                        </div>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-period">2021 - 2022</div>
+                        <div class="education-title">Erasmus - Université de Glasgow</div>
+                        <div class="education-school">Échange international</div>
+                        <div style="margin-top: 8px; font-size: 0.85rem; color: #667eea;">
+                            
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main-panel">
+                <div class="section">
+                    <h3>À Propos</h3>
+                    <p class="about-text">
+                        Traducteur professionnel spécialisé dans les domaines médical, pharmaceutique et juridique, 
+                        je mets mon expertise linguistique au service de vos projets de traduction depuis l'anglais, 
+                        l'espagnol et le polonais vers le français. Fort d'une formation universitaire solide et 
+                        d'une expérience internationale, j'accompagne clients privés et institutions dans leurs 
+                        besoins de communication multilingue.
+                    </p>
+                    <p class="about-text">
+                        Mes compétences acquises me permettent de proposer 
+                        des services complets : traduction, révision, sous-titrage, gestion de projet. 
+                        Chaque projet bénéficie d'une approche rigoureuse et personnalisée, garantissant 
+                        précision terminologique et respect des délais.
+                    </p>
+                </div>
+
+                <div class="section">
+                    <h3>Expérience Professionnelle</h3>
+                    <div class="education-item">
+                        <div class="education-period">2024 - 2025</div>
+                        <div class="education-title">Traducteur-réviseur</div>
+                        <div class="education-school">Groupe Tradutec - Alternance</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-period">2023-2024</div>
+                        <div class="education-title">Projet de Recherche Appliquée - Terminologie</div>
+                        <div class="education-school">Commission Européenne - Extraction terminologique</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-period">2024-2025</div>
+                        <div class="education-title">Projet de Recherche Appliquée - Terminologie</div>
+                        <div class="education-school">Musée du Louvre - Chef de projet, extraction terminologique</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <section class="section">
+            <h3 style="text-align: center; color: white; font-size: 2rem; margin-bottom: 30px;">Projets Récents</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-number">01</div>
+                    <h4 class="project-title">Article de recherche</h4>
+                    <p class="project-description">
+                        Révision d'un article de recherche pour Future Health, un centre de recherche en politiques publiqes. 
+                        Vérification terminologique, orthographique et stylistique et respect de mise en page - 24 000 mots.
+                    </p>
+                    <div class="project-details">
+                        <span class="project-type">Médical</span>
+                        <span class="project-duration">EN → FR • 1 semaine</span>
+                    </div>
+                    <button class="view-sample-btn" onclick="openModal('modal1')">Voir l'extrait</button>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">02</div>
+                    <h4 class="project-title">Article de recherche</h4>
+                    <p class="project-description">
+                        Traduction et extraction terminologique d'un article de recherche sur la neurochirurgie. 
+                        Respect de la terminologie médicale et de la précision - 3000 mots.
+                    </p>
+                    <div class="project-details">
+                        <span class="project-type">Médical</span>
+                        <span class="project-duration">EN → FR • 3 jours</span>
+                    </div>
+                    <button class="view-sample-btn" onclick="openModal('modal2')">Voir l'extrait</button>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">03</div>
+                    <h4 class="project-title">Vidéo de conférence</h4>
+                    <p class="project-description">
+                        Transcription des passages FR > FR et sous-titrages des passages EN > FR pour le groupe INDIGO.
+                        Respect des normes de sous-titrage et fidélité des prises de parole - 32 000 mots.
+                    </p>
+                    <div class="project-details">
+                        <span class="project-type">Sous-titrage</span>
+                        <span class="project-duration">EN → FR • 2 semaines</span>
+                    </div>
+                    <button class="view-sample-btn" onclick="openModal('modal3')">Voir l'extrait</button>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">04</div>
+                    <h4 class="project-title">Base de donnée terminologique</h4>
+                    <p class="project-description">
+                        Création de fiches terminologiques pour alimenter la base de donnée du Département des Arts de Byzance du Musée du Louvre.
+                        Recherche documentaire, extraction terminologique et mise à jour de la base donnée MemoQ - 32 entrées.
+                    </p>
+                    <div class="project-details">
+                        <span class="project-type">Musée</span>
+                        <span class="project-duration">EN, ES ⟷ FR • 2 semaines</span>
+                    </div>
+                    <button class="view-sample-btn" onclick="openModal('modal4')">Voir l'extrait</button>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">05</div>
+                    <h4 class="project-title">Rapport des commissaires aux comptes</h4>
+                    <p class="project-description">
+                        Traduction du rapport pour une entreprise du secteur de l'énergie. 
+                        Respect de la précision juridique - 1500 mots.
+                    </p>
+                    <div class="project-details">
+                        <span class="project-type">Juridique</span>
+                        <span class="project-duration">EN → FR • 1 jour</span>
+                    </div>
+                    <button class="view-sample-btn" onclick="openModal('modal5')">Voir l'extrait</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="contact-section">
+            <h2 class="contact-title">Contact</h2>
+            <p style="color: #666; margin-bottom: 20px;">
+                Intéressé par mes services de traduction ? N'hésitez pas à me contacter pour discuter de votre projet.
+            </p>
+            <div class="contact-info">
+                <a href="tel:+33750409898" class="contact-item">+33 7 50 40 98 05</a>
+                <a href="mailto:kacper.fraszek@gmail.com" class="contact-item">kacper.fraszek@gmail.com</a>
+                <a href="https://www.linkedin.com/in/kacper-fraszek" class="contact-item">LinkedIn</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modales pour les exemples de traduction -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Article de recherche</h2>
+                <button class="close" onclick="closeModal('modal1')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="translation-sample">
+                    <div class="source-text">
+                        <div class="text-label">Texte source (EN)</div>
+                        <div class="sample-text">
+                            "According to a study by Skou et al published in 2023 the two most “consistent and
+replicable condition clusters across available studies include cardio-metabolic
+conditions and mental health conditions respectively”.
+As set out above, CVD is the number one global cause of the burden of disease
+today and is set to remain at the top of the list in 2050. The importance of reducing
+premature mortality from CVD is noted as central to delivering the SDG 3.4 goal
+and where studies show further concerted action is needed.
+Cardiovascular, renal and metabolic conditions (CRM) are a group of NCDs that
+affect the heart, kidney, and metabolic systems, which are interconnected and
+share many of the same risk factors. There is an established body of evidence
+highlighting the interconnected nature of Type 2 diabetes, CVD and CKD conditions
+which has led to the terminology cardio-renal- metabolic (CRM) disease.
+Affecting over one billion individuals globally, CRM conditions which include
+type 2 diabetes, CVD, and CKD are recognised as some of the most disruptive
+health conditions of this century as well as being the leading cause of death and
+disability worldwide"
+                        </div>
+                    </div>
+                    <div class="target-text">
+                        <div class="text-label">Traduction (FR)</div>
+                        <div class="sample-text">
+                            "Selon une étude publiée par Skou et al. en 2023, les deux groupes de maladies « les plus fréquents et
+reproductibles dans les études disponibles sont respectivement les maladies cardiométaboliques et les
+troubles de la santé mentale ».
+Comme indiqué précédemment, les MCV sont la première cause mondiale du fardeau de la morbidité
+à ce jour et devraient le rester jusqu’en 2050. La réduction de la mortalité prématurée due aux MCV
+est indispensable à l’accomplissement de l’objectif 3.4 des ODD et les études montrent que des actions
+concertées plus approfondies sont nécessaires.
+Les maladies cardiovasculaires, rénales et métaboliques (CRM) sont un groupe de MNT qui affectent le
+système cardiaque, le système rénal et le système métaboliques, qui sont interconnectés et partagent
+un grand nombre de facteurs de risque. Il existe un ensemble de données éprouvées soulignant
+l’interconnexion existant entre le diabète de type 2, les MCV et la MRC, ce qui explique la création du
+terme « maladie cardio-réno-métabolique (CRM) ». Touchant plus d’un milliard d’individus à l’échelle
+mondiale, les maladies CRM, qui comprennent le diabète de type 2, les MCV et la MRC, sont reconnues
+comme faisant partie des plus dévastatrices de ce siècle et comme étant la première cause de décès
+et d’incapacité dans le monde."
+                        </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Article de recherche</h2>
+                <button class="close" onclick="closeModal('modal2')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="translation-sample">
+                    <div class="source-text">
+                        <div class="text-label">Texte source (EN)</div>
+                        <div class="sample-text">
+                            "The correlation between the repetitive task paradigms used in fMR imaging and the “single-episode” task interruption process used in direct cortical stimulation mapping is not known. It cannot necessarily be assumed, for instance, that repetitive finger–thumb tapping is equivalent to electrode stimulation of the motor homunculus, although presumably some correlation exists. What is also not conclusive is whether the intraoperative cortical stimulation paradigm for any given function necessarily reflects a better delineation of function localization than fMR imaging or other physiological mapping methods. The area of task interruption that occurs with cortical stimulation is a very small zone of less than 10 mm and only includes areas on the surface of the brain, whereas fMR imaging reveals activities in deeper areas. It could be argued that fMR imaging, because it provides a more anatomically global view of cerebral function, would more accurately depict both primary and secondary (and lowerorder) sites of function. Particularly for more complex tasks that may activate multiple and bilateral areas, fMR imaging may in some cases be a more appropriate guide for conservative resection than cortical stimulation."
+                        </div>
+                    </div>
+                    <div class="target-text">
+                        <div class="text-label">Traduction (FR)</div>
+                        <div class="sample-text">
+                            "La corrélation entre les modèles de tâches répétées utilisés dans l’imagerie par RMf et le processus d’interruption des tâches à « épisode unique » utilisé dans la cartographie par stimulation électrique directe peropératoire n’est pas définie. Bien qu’une certaine corrélation soit présumée entre le test du tapotage des doigts et du pouce et la stimulation par électrode de l’homoncule moteur, l’équivalence exacte ne peut pas être prouvée. Il est également impossible de déterminer si le modèle de stimulation électrique directe peropératoire pour n’importe laquelle des fonctions, propose une meilleure délimitation de la localisation de ces fonctions que l’imagerie par RMf ou de toute autre méthode de cartographie physiologique. L’aire d’interruption de tâches qui apparait lors de la stimulation électrique directe est une minuscule zone de moins de 10mm et n’inclut que les aires sur la surface du cerveau. L’imagerie par RMf, quant à elle, dévoile des activités dans des régions plus profondes. Il serait donc logique de dire que l’imagerie par RMf arriverait à définir plus précisément les sites de fonction primaires et secondaires (et de niveau inférieur) car, anatomiquement, elle fournit une vue globale des fonctions cérébrales. Ce qui est d’autant plus vrai pour les tâches complexes qui activent des aires multiples et bilatérales. Dans certains cas, l’imagerie par RMf pourrait être plus appropriée dans l’aide de la réalisation de résections conservatrices que la stimulation électrique directe."
+                        </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Vidéo de conférence</h2>
+                <button class="close" onclick="closeModal('modal3')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="translation-sample">
+                    <div class="source-text">
+                        <div class="text-label">Texte source (EN)</div>
+                        <div class="sample-text">
+                            En attente du lien
+                        </div>
+                    </div>
+                    <div class="target-text">
+                        <div class="text-label">Traduction (FR)</div>
+                        <div class="sample-text">
+                            En attente du lien
+                        </div>
+                    </div>
+                </div>
+               
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Base de donnée terminologique</h2>
+                <button class="close" onclick="closeModal('modal4')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="translation-sample">
+                    <div class="source-text">
+                        <div class="text-label">Entrée (EN-FR)</div>
+                        <div class="image-placeholder">
+                        <img src="C:/Users/wwwka/Downloads/Screenshot_1.png" alt="Description" class="terminology-image">    
+                        </div>
+                    </div>
+                    <div class="target-text">
+                        <div class="text-label">Entrée (FR-ES)</div>
+                        <div class="image-placeholder">
+                        <img src="C:/Users/wwwka/Downloads/Screenshot_2.png" alt="Description" class="terminology-image">
+                        </div>
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal5" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Rapport des commissaires aux comptes</h2>
+                <button class="close" onclick="closeModal('modal5')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="translation-sample">
+                    <div class="source-text">
+                        <div class="text-label">Texte source (EN)</div>
+                        <div class="sample-text">
+                            "In the context of an audit performed in accordance with French professional standards, the statutory auditor exercises its professional judgement throughout the audit process. Furthermore: The auditor identifies and assesses the risk of the annual financial statements containing any material misstatements, whether resulting from fraud or error, defines and implements audit procedures in the light of any such risks, and gathers the data it deems to be sufficient and appropriate in order to form its opinion. The risk of non-detection of a material misstatement is higher when resulting from fraud than from error, as fraud may involve collusion, falsification, deliberate omission, false declaration or the circumvention of internal control;
+The auditor considers the internal control system that is pertinent to the audit in order to define audit procedures appropriate to the circumstances, but not with the objective of expressing an opinion on the effectiveness of said internal control system;
+The auditor assesses the appropriateness of the accounting methods employed and the reasonableness of the accounting estimates made by the management, including relevant information provided in the annual financial statements."
+                        </div>
+                    </div>
+                    <div class="target-text">
+                        <div class="text-label">Traduction (FR)</div>
+                        <div class="sample-text">
+                            "Dans le cadre d'un audit réalisé conformément aux normes d'exercice professionnel applicables en France, le commissaire aux comptes exerce son jugement professionnel tout au long de cet audit. En outre : Il identifie et évalue les risques que les comptes annuels comportent des anomalies significatives, que celles-ci proviennent de fraudes ou résultent d'erreurs, définit et met en oeuvre des procédures d'audit face à ces risques, et recueille des éléments qu'il estime suffisants et appropriés pour fonder son opinion. Le risque de non-détection d'une anomalie significative provenant d'une fraude est plus élevé que celui d'une anomalie significative résultant d'une erreur, car la fraude peut impliquer la collusion, la falsification, les omissions volontaires, les fausses déclarations ou le contournement du contrôle interne ;
+Il prend connaissance du contrôle interne pertinent pour l'audit afin de définir des procédures d'audit appropriées en la circonstance, et non dans le but d'exprimer une opinion sur l'efficacité du contrôle interne ;
+Il apprécie le caractère approprié des méthodes comptables retenues et le caractère raisonnable des estimations comptables faites par la direction, ainsi que les informations les concernant fournies dans les comptes annuels."
+                        </div>
+                    </div>
+                </div>
+               
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animation d'entrée pour les cartes de projet
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        projectCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            observer.observe(card);
+        });
+
+        // CSS pour l'animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Effet de hover sur les statistiques
+        const statItems = document.querySelectorAll('.stat-item');
+        statItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Fonctions pour les modales
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fermeture des modales en cliquant à l'extérieur
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Fermeture des modales avec la touche Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (modal.style.display === 'block') {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
